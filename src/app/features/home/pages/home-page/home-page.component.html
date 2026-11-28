@@ -35,7 +35,7 @@
     <mat-sidenav #sidenavEnd class="sidenav-end secondary"
                  [fixedInViewport]="true"
                  mode="over" position="end" >
-        <app-apps-palette></app-apps-palette>
+        <app-apps-palette (closeSidebar)="sidenavEnd.close()"></app-apps-palette>
     </mat-sidenav>
     <mat-sidenav-content>
         <app-toolbar [withSideBar]="true" [withEndSideBar]="true"

@@ -9,6 +9,7 @@
 @use 'sass:color';
 @use 'pi-theme-colors' as pi-theme;
 @use "crud-styles.scss" as crud-styles;
+@use "form-styles.scss" as form-styles;
 @use "greeneish-styles.scss" as greeneish-styles;
 @use "edenred-styles.scss" as edenred-styles;
 @use "pi-styles.scss" as pi-styles;
@@ -112,5 +113,6 @@ html { height: 100%; }
   }
 }
 
-@include crud-styles.cruds()
+@include crud-styles.cruds();
+@include form-styles.forms();
 

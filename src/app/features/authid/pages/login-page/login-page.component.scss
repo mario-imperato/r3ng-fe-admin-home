@@ -41,12 +41,48 @@
 //}
 
 
+/*
+ * Login is a top-level seed page (not a generated CRUD entity page), so its
+ * specific chrome — the `app-crud-*` classes emitted only by the newapp seed —
+ * lives here rather than in the shared `crud-styles.scss` `cruds()` mixin,
+ * which now holds only the recurring `app-std-page` vocabulary.
+ */
 .login-page .main-canvas {
   padding-top: 60px;
 
   .app-crud-form-page-canvas {
+    padding: 30px 30px;
     min-width: 150px;
     max-width: 50%;
+  }
+
+  .app-crud-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+
+    border-bottom: 1px solid var(--mat-sys-primary);
+    color: #555;
+
+    div.app-form-title {
+      font-size: var(--mat-sys-title-medium-size);
+      font-weight: var(--mat-sys-title-medium-weight);
+      margin-bottom: 0;
+
+      span {
+        font-size: var(--mat-sys-label-small-size);
+      }
+    }
+
+    .actions {
+      color: var(--mat-sys-on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+    }
   }
 }
 

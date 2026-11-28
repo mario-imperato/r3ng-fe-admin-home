@@ -33,7 +33,7 @@ export class LandingPageComponent  implements OnInit {
 
     ngOnInit(): void {
         const semLogContext = "app-landing-page::ng-on-init"
-        if (this.appStore.appCtxInfo.isDomain()) {
+        if (this.appStore.appCtxInfo().isDomain()) {
             if (this.appStore.appCtxInfo().domain == "root") {
                 this.typeOfContext.set("root")
             } else {
@@ -67,7 +67,7 @@ export class LandingPageComponent  implements OnInit {
                 break
             }
             case "domain":{
-                summary = "Selezionare dalla lista l'Istituto sul quale si desidera operare"
+                summary = "Selezionare dalla lista dei Namespace sul quale si desidera operare"
                 break
             }
             case "site":{

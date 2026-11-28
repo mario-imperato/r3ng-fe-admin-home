@@ -2,6 +2,23 @@
 <div class="apps-palette">
     <app-profile-image></app-profile-image>
 
+
+
+  @if (isSiteContext) {
+    <mat-divider></mat-divider>
+  <div>
+    <a [href]="appHomeUrl" >
+      <mat-icon
+        [matTooltipClass]="'app-accent'"
+        [matTooltip]="appStore.domain().name"
+        matTooltipHideDelay="50000"
+        matTooltipPosition="right"
+      >language
+      </mat-icon>
+    </a>
+  </div>
+  }
+
     @if (userHasAnyRoleForApps(appStore.user())) {
     <mat-divider></mat-divider>
     @for (i of apps; track i.id)  {
@@ -30,11 +47,12 @@
     }
     }
 
-    <!--
+
+@if (!isGuest) {
 <mat-divider></mat-divider>
 
 <div>
-    <a href="my-r3ds9">
+    <a [routerLink]="['/admin/my-profile']" >
         <mat-icon
                 [matTooltipClass]="'app-accent'"
                 [matTooltip]="'Profilo Utente'"
@@ -56,7 +74,8 @@
         </mat-icon>
     </a>
 </div>
--->
+}
+
 
 </div>
 

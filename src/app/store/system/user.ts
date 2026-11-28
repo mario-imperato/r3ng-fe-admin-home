@@ -14,9 +14,11 @@ import {APP_CONFIG_CONST} from "../../app.globals";
 // @tpm-schematics:start-region("endpoint-config-section")
 
 export const UserEndpointConfig = {
-    logIn: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/core/{0}/{1}/{2}/{3}/host/user/login`,
-    logOut: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/core/{0}/{1}/{2}/{3}/host/user/logout`,
-    whoAmi: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/core/{0}/{1}/{2}/{3}/host/user`,
+  logIn: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/core/{0}/{1}/{2}/{3}/host/user/login`,
+  logOut: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/core/{0}/{1}/{2}/{3}/host/user/logout`,
+  whoAmi: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/core/{0}/{1}/{2}/{3}/host/user`,
+  myInfo: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/core/{0}/{1}/{2}/{3}/host/user/info`,
+  myPicture: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/core/{0}/{1}/{2}/{3}/host/user/picture`,
 };
 
 export interface UserFormResponse extends FormResponse {

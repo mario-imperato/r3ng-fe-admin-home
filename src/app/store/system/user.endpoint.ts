@@ -11,63 +11,118 @@ import * as stringHelpers from '../../shared/helpers/string.helpers';
 
 import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
 import { User, UserEndpointConfig, UserFormResponse } from './user';
+import { FileReference } from '../commons/file-reference';
 
-@Injectable({ providedIn: 'root'})
+@Injectable({ providedIn: 'root' })
 export class UserEndpoint {
-  constructor(private http: HttpClient, private urlSiteInfo: app_globals.BaseHrefDomainSiteIdAndLanguage) {}
+  constructor(
+    private http: HttpClient,
+    private urlSiteInfo: app_globals.BaseHrefDomainSiteIdAndLanguage,
+  ) {}
 
   async whoAmI(): Promise<Partial<User>> {
-    const semLogContext = "user-endpoint::who-am-i"
+    const semLogContext = 'user-endpoint::who-am-i';
     const u = stringHelpers.format(
       UserEndpointConfig.whoAmi,
-      this.urlSiteInfo.domain, this.urlSiteInfo.site, this.urlSiteInfo.siteScope, this.urlSiteInfo.language
+      this.urlSiteInfo.domain,
+      this.urlSiteInfo.site,
+      this.urlSiteInfo.siteScope,
+      this.urlSiteInfo.language,
     );
     const headers = { accept: 'application/json' };
-    return firstValueFrom(this.http
-      .get<Partial<User>>(u, {
-        responseType: 'json',
-        withCredentials: true,
-        headers: headers,
-      })
-      .pipe(
-        map((response) => {
-          return response;
-        }),
-        take(1),
-        catchError((error: HttpErrorResponse) => {
-          console.error(semLogContext, error)
-          return throwError(() => error);
+    return firstValueFrom(
+      this.http
+        .get<Partial<User>>(u, {
+          responseType: 'json',
+          withCredentials: true,
+          headers: headers,
         })
-      ));
+        .pipe(
+          map((response) => {
+            return response;
+          }),
+          take(1),
+          catchError((error: HttpErrorResponse) => {
+            console.error(semLogContext, error);
+            return throwError(() => error);
+          }),
+        ),
+    );
   }
 
-    async logOut(destroyRef: DestroyRef | undefined): Promise<Partial<UserFormResponse>> {
-        const semLogContext = "user-endpoint::log-out"
-        const u = stringHelpers.format(
-            UserEndpointConfig.logOut,
-            this.urlSiteInfo.domain, this.urlSiteInfo.site, this.urlSiteInfo.siteScope, this.urlSiteInfo.language
-        );
-        const headers = { accept: 'application/json', 'Content-type': 'application/json' };
+  async logOut(destroyRef: DestroyRef | undefined): Promise<Partial<UserFormResponse>> {
+    const semLogContext = 'user-endpoint::log-out';
+    const u = stringHelpers.format(
+      UserEndpointConfig.logOut,
+      this.urlSiteInfo.domain,
+      this.urlSiteInfo.site,
+      this.urlSiteInfo.siteScope,
+      this.urlSiteInfo.language,
+    );
+    const headers = { accept: 'application/json', 'Content-type': 'application/json' };
 
-        return firstValueFrom(this.http
-            .post<Partial<UserFormResponse>>(u, {}, {
-                responseType: 'json',
-                withCredentials: true,
-                headers: headers,
-            })
-            .pipe(
-                map((response) => {
-                    return response;
-                }),
-                takeUntilDestroyed(destroyRef),
-                take(1),
-                catchError((error: HttpErrorResponse) => {
-                    console.error(semLogContext, error)
-                    return throwError(() => error);
-                })
-            ));
-    }
+    return firstValueFrom(
+      this.http
+        .post<Partial<UserFormResponse>>(
+          u,
+          {},
+          {
+            responseType: 'json',
+            withCredentials: true,
+            headers: headers,
+          },
+        )
+        .pipe(
+          map((response) => {
+            return response;
+          }),
+          takeUntilDestroyed(destroyRef),
+          take(1),
+          catchError((error: HttpErrorResponse) => {
+            console.error(semLogContext, error);
+            return throwError(() => error);
+          }),
+        ),
+    );
+  }
 
-
+  putHostUserProfilePicture(
+    destroyRef: DestroyRef | undefined,
+    fl: FileReference
+  ): Promise<Partial<UserFormResponse>> {
+    const semLogContext = 'user-endpoint::put-profile-picture';
+    const u = stringHelpers.format(
+      UserEndpointConfig.myPicture,
+      this.urlSiteInfo.domain,
+      this.urlSiteInfo.site,
+      this.urlSiteInfo.siteScope,
+      this.urlSiteInfo.language,
+    );
+    const headers = { accept: 'application/json', 'Content-type': 'application/json' };
+    let json = JSON.stringify(fl);
+    return firstValueFrom(
+      this.http
+        .post<Partial<UserFormResponse>>(
+          u,
+          json,
+          {
+            responseType: 'json',
+            withCredentials: true,
+            headers: headers,
+          },
+        )
+        .pipe(
+          map((response) => {
+            return response;
+          }),
+          takeUntilDestroyed(destroyRef),
+          take(1),
+          catchError((error: HttpErrorResponse) => {
+            console.error(semLogContext, error);
+            return throwError(() => error);
+          }),
+        ),
+    );
+  }
 }
 
