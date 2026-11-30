@@ -9,10 +9,15 @@
         <!--<div class="sub-title">Dettaglio entit&agrave;</div>-->
         </div>
  }
-        <!--
-        <app-std-bar [actions]="appBarActions()" (command)="command($event)"></app-std-bar>
-        -->
 
+    @if (formDisplayed() == "profile-picture") {
+    <div>
+      <div class="title">La mia foto</div>
+      <!--<div class="sub-title">Dettaglio entit&agrave;</div>-->
+    </div>
+  }
+
+    <app-std-bar [actions]="appBarActions()" (command)="command($event)"></app-std-bar>
     </div>
     <!-- @tpm-schematics:end-region("header") -->
 
@@ -21,6 +26,10 @@
 
     @if (formDisplayed() == "general-detail") {
         <app-my-profile-general-form></app-my-profile-general-form>
+    }
+
+    @if (formDisplayed() == "profile-picture") {
+    <app-my-profile-picture-form></app-my-profile-picture-form>
     }
 
 </div>

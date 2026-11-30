@@ -89,7 +89,7 @@ export class UserEndpoint {
   putHostUserProfilePicture(
     destroyRef: DestroyRef | undefined,
     fl: FileReference
-  ): Promise<Partial<UserFormResponse>> {
+  ): Promise<UserFormResponse> {
     const semLogContext = 'user-endpoint::put-profile-picture';
     const u = stringHelpers.format(
       UserEndpointConfig.myPicture,
@@ -102,7 +102,7 @@ export class UserEndpoint {
     let json = JSON.stringify(fl);
     return firstValueFrom(
       this.http
-        .post<Partial<UserFormResponse>>(
+        .put<UserFormResponse>(
           u,
           json,
           {

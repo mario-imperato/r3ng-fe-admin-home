@@ -95,16 +95,16 @@ gong-schematics-cli gen types \
 ## cms
 
 
-gong-schematics-cli gen types \
+gong-schematics-cli gen store \
       --name file \
-      --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/apicms/schema.yml \
+      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/apicms/schema.yml \
       --path-override store/cms \
       --with-svcs \
-      --with-format
+      --no-readme
 
-gong-schematics-cli gen types \
+gong-schematics-cli gen store \
       --name entRefStruct \
-      --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/apicms/schema.yml \
+      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/apicms/schema.yml \
       --path-override store/cms \
-      --with-format
+      --no-readme
 

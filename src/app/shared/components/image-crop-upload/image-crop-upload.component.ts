@@ -1,13 +1,14 @@
 import {Component, DestroyRef, ElementRef, EventEmitter, inject, Input, Output, ViewChild} from '@angular/core';
 import { ImageCropperComponent, ImageCroppedEvent,OutputFormat } from 'ngx-image-cropper';
 
-import {RequestState} from "../../../api/commons/services-types/request-state";
+//import {RequestState} from "../../../api/commons/services-types/request-state";
 import {DomSanitizer} from "@angular/platform-browser";
 import {MatIcon} from "@angular/material/icon";
 import * as img_helpers from "../../helpers/img.helpers";
-import {FileEndpoint} from "../../../api/cms/file/services/file.endpoint";
+import {FileEndpoint} from "../../../store/cms/file.endpoint";
 import * as file_store from "../../../store/cms/file"
 import {FileReference} from "../../../store/commons/file-reference";
+import { HttpErrorResponse } from '@angular/common/http';
 
 
 @Component({
@@ -35,7 +36,6 @@ export class ImageCropUploadComponent {
   */
 
   imageChangedEvent: any = ''
-  uploadProgress: RequestState = {}
 
   @ViewChild('inputFile') theInputFile: ElementRef | undefined;
 
@@ -135,19 +135,18 @@ export class ImageCropUploadComponent {
     const formData = new FormData();
     formData.append('file', this.croppedImage!.fileObj, this.imageInfo.fileName)
     formData.append('file-info', JSON.stringify({contentType: this.getContentType(this.croppedImage!.fileObj), width: this.croppedImage!.width || -1, height: this.croppedImage!.height || -1}))
-    formData.append( 'metadata', JSON.stringify(this.imageInfo.exifInfo))
-
-    this.fileEndpoint.postFile( (requestName: string, requestState: RequestState) => {}, this.destroyRef, this.category, formData /*this.imageInfo.croppedImage */)
-        .subscribe({
-              next:   (value) => {
-                console.log('Image Uploaded Success:', value);
-                this.uploadedFiles.emit(value)
-              },
-              error: (err : any) => {
-                console.log('Image Uploaded Failed:', err);
-              }
-            }
-        );
+    if (this.imageInfo.exifInfo) {
+      formData.append('metadata', JSON.stringify(this.imageInfo.exifInfo));
+    }
+    
+    this.fileEndpoint.postFileByCategory( this.destroyRef, this.category, formData /*this.imageInfo.croppedImage */)
+      .then((resp) => {
+        console.log('Image Uploaded Success:', resp);
+        this.uploadedFiles.emit(resp);
+      })
+      .catch((error: HttpErrorResponse) => {
+        console.log('Image Uploaded Failed:', error);
+      })
   }
 
   // Extract content-type from something like: data:image/jpeg;base64,
