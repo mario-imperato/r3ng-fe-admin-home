@@ -6,7 +6,7 @@ import {DomSanitizer} from "@angular/platform-browser";
 import {MatIcon} from "@angular/material/icon";
 import * as img_helpers from "../../helpers/img.helpers";
 import {FileEndpoint} from "../../../api/cms/file/services/file.endpoint";
-import * as file_store from "../../../store/cms/file/file"
+import * as file_store from "../../../store/cms/file"
 import {FileReference} from "../../../store/commons/file-reference";
 
 

@@ -17,7 +17,7 @@ import { ApiResponse } from '../../../commons/services-types/api-response';
 import {ObservableUnSubscriber} from "../../../commons/services-types/observable-subscriber";
 import {HttpParamsBuilder} from "../../../../shared/helpers/http.helpers";
 
-import * as file_store from "../../../../store/cms/file/file"
+import * as file_store from "../../../../store/cms/file"
 import {FileReference} from "../../../../store/commons/file-reference";
 
 

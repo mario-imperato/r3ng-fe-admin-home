@@ -98,10 +98,13 @@ gong-schematics-cli gen types \
 gong-schematics-cli gen types \
       --name file \
       --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/apicms/schema.yml \
+      --path-override store/cms \
+      --with-svcs \
       --with-format
 
 gong-schematics-cli gen types \
       --name entRefStruct \
       --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/apicms/schema.yml \
+      --path-override store/cms \
       --with-format
 
