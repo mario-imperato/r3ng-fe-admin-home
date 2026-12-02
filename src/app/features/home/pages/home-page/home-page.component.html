@@ -1,7 +1,7 @@
 <mat-sidenav-container class="home-page-sidenav-container " autosize>
     <mat-sidenav #sidenavStart
                  [fixedInViewport]="true"
-                 mode="side" position="start" opened class="sidenav-start tertiary">
+                 mode="side" position="start" opened class="sidenav-start">
         <mat-nav-list>
             <!-- Used to display some infos for quick actions. i.e. icons of sites or domains to jump to. -->
             <a [routerLink]="['./landing-page']" mat-list-item>
@@ -32,7 +32,7 @@
 
         </mat-nav-list>
     </mat-sidenav>
-    <mat-sidenav #sidenavEnd class="sidenav-end secondary"
+    <mat-sidenav #sidenavEnd class="sidenav-end"
                  [fixedInViewport]="true"
                  mode="over" position="end" >
         <app-apps-palette (closeSidebar)="sidenavEnd.close()"></app-apps-palette>

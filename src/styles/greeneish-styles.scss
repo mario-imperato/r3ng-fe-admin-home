@@ -1,5 +1,8 @@
 @use 'sass:map';
 @use '@angular/material' as mat;
+@use 'shape' as shape;
+@use 'app-tokens' as app;
+@use 'token-bridge' as bridge;
 
 @mixin theme() {
   .greeneish {
@@ -9,30 +12,36 @@
             density: 0,
     ));
 
+    @include shape.squared();
+    @include app.app();
+
+    // custom components follow this theme too
+    @include bridge.bridge();
+
     .primary {
       @include mat.theme((color: mat.$cyan-palette));
-      @include mat.theme-overrides((corner-full: 10px));
+      @include shape.squared();
     }
 
     .tertiary-lighter {
       @include mat.theme((color: mat.$yellow-palette));
-      @include mat.theme-overrides((corner-full: 10px));
+      @include shape.squared();
       background-color: var(--mat-sys-inverse-primary);
     }
 
     .secondary {
       @include mat.theme((color: mat.$orange-palette));
-      @include mat.theme-overrides((corner-full: 10px));
+      @include shape.squared();
     }
 
     .tertiary {
       @include mat.theme((color: mat.$violet-palette));
-      @include mat.theme-overrides((corner-full: 10px));
+      @include shape.squared();
     }
 
     .error {
       @include mat.theme((color: mat.$red-palette));
-      @include mat.theme-overrides((corner-full: 0px));
+      @include shape.squared();
     }
   }
 }

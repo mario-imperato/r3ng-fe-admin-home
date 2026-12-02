@@ -43,11 +43,12 @@ export class MyProfilePageComponent {
   appBarActions = computed((): PageBarAction[] => {
     let as: PageBarAction[] = [];
     for (const a of this.#pageActions) {
+      let status = a.status;
       if (a.command == this.formDisplayed()) {
-        as.push({ ...a, status: 'active' });
-      } else {
-        as.push({ ...a, status: 'not-active' });
+        status = 'not-active';
       }
+
+      as.push({ ...a, status: status });
     }
 
     return as;

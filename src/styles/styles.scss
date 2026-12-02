@@ -14,6 +14,7 @@
 @use "edenred-styles.scss" as edenred-styles;
 @use "pi-styles.scss" as pi-styles;
 @use "cyan-orange-styles.scss" as cyan-orange-styles;
+@use "black-red-styles.scss" as black-red-styles;
 
 html {
 
@@ -23,6 +24,7 @@ html {
 @include greeneish-styles.theme();
 @include edenred-styles.theme();
 @include cyan-orange-styles.theme();
+@include black-red-styles.theme();
 
 
 
@@ -115,4 +117,14 @@ html { height: 100%; }
 
 @include crud-styles.cruds();
 @include form-styles.forms();
+
+// Neutral (editorial) secondary button: dark outline + dark label, matching the
+// templates' .btn--outline. Opt-in via class="btn-neutral" on a stroked/text button.
+.btn-neutral {
+  @include mat.button-overrides((
+    outlined-label-text-color: var(--mat-sys-on-surface),
+    outlined-outline-color: var(--mat-sys-on-surface),
+    text-label-text-color: var(--mat-sys-on-surface),
+  ));
+}
 

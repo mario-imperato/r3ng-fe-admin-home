@@ -9,26 +9,26 @@
 
   mat-sidenav.sidenav-start {
     @include mat.sidenav-overrides((
-            container-background-color: var(--mat-sys-tertiary),
+            container-background-color: var(--app-sidebar-start-bg),
             container-width: auto,
             container-shape: 0px,
     ));
 
     mat-icon {
       @include mat.icon-overrides((
-              color: var(--mat-sys-on-tertiary),
+              color: var(--app-sidebar-start-fg),
       ));
     }
 
     span {
-      color: var(--mat-sys-on-tertiary)
+      color: var(--app-sidebar-start-fg)
     }
 
   }
 
   mat-sidenav.sidenav-end {
     @include mat.sidenav-overrides((
-            container-background-color: var(--mat-sys-secondary),
+            container-background-color: var(--app-sidebar-end-bg),
             container-width: auto,
             container-shape: 0px,
     ));

@@ -7,7 +7,8 @@ const THEME_DEFAULT = 'pi'
 const supportedThemes: Map<string, string> = new Map([
     ['pi', 'pi'],
     ['edenred', 'edenred'],
-    ['greeneish', 'greeneish']
+    ['greeneish', 'greeneish'],
+    ['black-red', 'black-red']
 ])
 
 @Injectable({
