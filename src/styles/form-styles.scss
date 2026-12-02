@@ -67,4 +67,24 @@
       pointer-events: none;
     }
   }
+
+  /*
+   * Browser autofill highlight.
+   *
+   * When Chromium / WebKit auto-fills an input (a saved username, password,
+   * etc.) it matches the `:-webkit-autofill` pseudo-class and paints its own
+   * background — `-internal-light-dark(rgb(232, 240, 254), …)`, the pale-blue
+   * band. That fill is drawn by a privileged internal UA mechanism that a normal
+   * `background-color` cannot override. The portable workaround is to cover it
+   * with a large inset box-shadow in the theme surface colour, and force the
+   * text/caret colour so the value stays readable. Theme-aware via --mat-sys-*.
+   */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px var(--mat-sys-surface) inset;
+    -webkit-text-fill-color: var(--mat-sys-on-surface);
+    caret-color: var(--mat-sys-on-surface);
+  }
 }

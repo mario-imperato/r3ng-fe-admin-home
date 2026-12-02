@@ -63,8 +63,8 @@
     align-items: center;
     padding: 16px;
 
-    border-bottom: 1px solid var(--mat-sys-primary);
-    color: #555;
+    border-bottom: 1px solid var(--app-subheader-accent);
+    color: var(--app-subheader-fg);
 
     div.app-form-title {
       font-size: var(--mat-sys-title-medium-size);
@@ -77,7 +77,7 @@
     }
 
     .actions {
-      color: var(--mat-sys-on-surface);
+      color: var(--app-subheader-accent);
       cursor: pointer;
       display: flex;
       flex-direction: row;

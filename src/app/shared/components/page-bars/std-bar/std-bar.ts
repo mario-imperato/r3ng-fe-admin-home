@@ -1,4 +1,4 @@
-import {Component, EventEmitter, input, Output} from '@angular/core';
+import {Component, EventEmitter, input, Output, ChangeDetectionStrategy} from '@angular/core';
 import {MatIcon} from "@angular/material/icon";
 import {MatTooltip} from "@angular/material/tooltip";
 import {PageBarAction} from "../page-bar-action";
@@ -10,6 +10,7 @@ import {PageBarAction} from "../page-bar-action";
         MatTooltip
     ],
   templateUrl: './std-bar.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './std-bar.scss',
 })
 export class StdBar {

@@ -44,8 +44,8 @@
 
 <!-- @tpm-schematics:start-region("form-action-bar-region") -->
 <div class="action-bar " >
-<button mat-raised-button type="button" (click)="onClearAction()">Clear</button>
-<button mat-raised-button color="primary" type="submit" [disabled]="loginForm().invalid() || loginForm().submitting()">
+<button mat-stroked-button class="btn-neutral" type="button" (click)="onClearAction()">Clear</button>
+<button mat-flat-button color="primary" type="submit" [disabled]="loginForm().invalid() || loginForm().submitting()">
    @if (loginForm().submitting()) {
       Logging in...
    } @else {
