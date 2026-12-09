@@ -5,10 +5,12 @@ import { ImageCropperComponent, ImageCroppedEvent,OutputFormat } from 'ngx-image
 import {DomSanitizer} from "@angular/platform-browser";
 import {MatIcon} from "@angular/material/icon";
 import * as img_helpers from "../../helpers/img.helpers";
-import {FileEndpoint} from "../../../store/cms/file.endpoint";
-import * as file_store from "../../../store/cms/file"
-import {FileReference} from "../../../store/commons/file-reference";
+
+import * as file_store from "../../../store/cms/file-set"
+import {FileRef} from "../../../store/commons/file-ref";
 import { HttpErrorResponse } from '@angular/common/http';
+import { FileSetEndpoint } from '../../../store/cms/file-set.endpoint';
+import { FileSet } from '../../../store/cms/file-set';
 
 
 @Component({
@@ -47,11 +49,11 @@ export class ImageCropUploadComponent {
   @Input() height: number = 300
   @Input() cropperIsHidden = true
   @Input() category: string = 'any'
-  @Output() uploadedFiles = new EventEmitter<FileReference>();
+  @Output() uploadedFiles = new EventEmitter<FileRef>();
 
   constructor(
       private domSanitizer: DomSanitizer,
-      private fileEndpoint: FileEndpoint,
+      private fileEndpoint: FileSetEndpoint,
   ) {
     this.imageInfo = new img_helpers.ImageInfo()
   }
@@ -122,13 +124,16 @@ export class ImageCropUploadComponent {
     //   metadata : this.imageInfo.exifInfo
     // };
 
-    const fileDto : file_store.FileDTO = {
-      fileName: this.imageInfo.fileName,
-      contentType: this.getContentType(this.croppedImage!.fileObj),
+    /* TODO: delete
+    const fileDto: file_store.FileSet = {
+      descr: this.imageInfo.fileName,
+      ct: this.getContentType(this.croppedImage!.fileObj),
       width: this.croppedImage!.width || -1,
       height: this.croppedImage!.height || -1,
       metadata: this.imageInfo.exifInfo,
-    }
+    };
+
+    */
     // const uploadFormData = new FormData();
     // uploadFormData.append('data', this.imageInfo.croppedImage);
 
@@ -138,7 +143,7 @@ export class ImageCropUploadComponent {
     if (this.imageInfo.exifInfo) {
       formData.append('metadata', JSON.stringify(this.imageInfo.exifInfo));
     }
-    
+
     this.fileEndpoint.postFileByCategory( this.destroyRef, this.category, formData /*this.imageInfo.croppedImage */)
       .then((resp) => {
         console.log('Image Uploaded Success:', resp);

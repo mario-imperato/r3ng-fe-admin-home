@@ -27,6 +27,11 @@ gong-schematics-cli gen store \
       --no-readme
 
 gong-schematics-cli gen store \
+      --name FileRef \
+      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/commons/schema.yml \
+      --no-readme
+
+gong-schematics-cli gen store \
       --name SysInfo \
       --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/commons/schema.yml \
       --no-readme
@@ -76,7 +81,7 @@ gong-schematics-cli gen store \
 
 ## cms
 gong-schematics-cli gen store \
-      --name file \
+      --name fileSet \
       --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/cms/schema.yml \
       --path-override store/cms \
       --with-svcs \

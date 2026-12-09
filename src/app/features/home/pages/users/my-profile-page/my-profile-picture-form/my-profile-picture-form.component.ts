@@ -9,7 +9,7 @@ import { ApiMessageComponent } from '../../../../../../shared/components/api-mes
 import * as image_helpers from '../../../../../../shared/helpers/img.helpers';
 import * as app_store from '../../../../../../ng-store/app-store/signal-app-store';
 import * as app_globals from '../../../../../../app.globals';
-import { FileReference } from '../../../../../../store/commons/file-reference';
+import { FileRef } from '../../../../../../store/commons/file-ref';
 import { UserEndpoint } from '../../../../../../store/system/user.endpoint';
 
 // Local
@@ -32,7 +32,7 @@ export class MyProfilePictureFormComponent {
   // property `profile_picture` is itself possibly undefined; call it optionally
   // and narrow the resulting `FileReference | undefined`.
   userImg = computed<string>(() => {
-    const url = this.appStore.user.profile_picture?.()?.src_set?.[0]?.url;
+    const url = this.appStore.user.profile_picture?.()?.primary_url;
     return url ?? `${app_globals.APP_CONFIG_CONST.assetsBaseUrl}/console/icon-avatar.png`;
   });
   editImg = signal<boolean>(false);
@@ -56,7 +56,7 @@ export class MyProfilePictureFormComponent {
     console.log(event);
   }
 
-  onUploadedFiles(event: FileReference | undefined): void {
+  onUploadedFiles(event: FileRef | undefined): void {
     const semLogContext = 'my-profile-picture-form-component::on-uploaded-files';
     console.log(semLogContext, event);
     this.editImg.set(false);
@@ -68,7 +68,9 @@ export class MyProfilePictureFormComponent {
       .putHostUserProfilePicture(this.destroyRef, event)
       .then((resp) => {
         console.log(
-          semLogContext + ' - uploaded##################', resp.status,           resp.document!.profile_picture!.src_set[0].url,
+          semLogContext + ' - uploaded##################',
+          resp.status,
+          resp.document!.profile_picture!.primary_url,
         );
         if (resp.status == 200) {
           // `userImg` is derived from the store, so updating the store is all

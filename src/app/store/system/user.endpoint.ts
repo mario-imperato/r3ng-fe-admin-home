@@ -11,7 +11,7 @@ import * as stringHelpers from '../../shared/helpers/string.helpers';
 
 import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
 import { User, UserEndpointConfig, UserFormResponse } from './user';
-import { FileReference } from '../commons/file-reference';
+import { FileRef } from '../commons/file-ref';
 
 @Injectable({ providedIn: 'root' })
 export class UserEndpoint {
@@ -88,7 +88,7 @@ export class UserEndpoint {
 
   putHostUserProfilePicture(
     destroyRef: DestroyRef | undefined,
-    fl: FileReference
+    fl: FileRef
   ): Promise<UserFormResponse> {
     const semLogContext = 'user-endpoint::put-profile-picture';
     const u = stringHelpers.format(
