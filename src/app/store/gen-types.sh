@@ -1,110 +1,86 @@
 #!/bin/sh
 
 ## commons
-
-gong-schematics-cli gen types \
-      --name SysInfo \
-      --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/commons/schema.yml \
-      --with-format
-
-gong-schematics-cli gen types \
-      --name UserRole \
-      --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/commons/schema.yml \
-      --with-format
-
-gong-schematics-cli gen types \
+gong-schematics-cli gen store \
       --name App \
-      --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/commons/schema.yml \
-      --with-format
+      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/commons/schema.yml \
+      --no-readme
 
-gong-schematics-cli gen types \
-      --name FileVariant \
-      --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/commons/schema.yml \
-      --with-format
-
-gong-schematics-cli gen types \
-      --name FileReference \
-      --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/commons/schema.yml \
-      --with-format
-
-gong-schematics-cli gen types \
-      --name Address \
-      --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/commons/schema.yml \
-      --with-format
-
-gong-schematics-cli gen types \
+gong-schematics-cli gen store \
       --name BidTextPair \
-      --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/commons/schema.yml \
-      --with-format
+      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/commons/schema.yml \
+      --no-readme
 
-gong-schematics-cli gen types \
-      --name Note \
-      --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/commons/schema.yml \
-      --with-format
+gong-schematics-cli gen store \
+      --name BucketKeyPair \
+      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/commons/schema.yml \
+      --no-readme
 
-gong-schematics-cli gen types \
-      --name Event \
-      --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/commons/schema.yml \
-      --with-format
+gong-schematics-cli gen store \
+      --name CodeTextPair \
+      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/commons/schema.yml \
+      --no-readme
+
+gong-schematics-cli gen store \
+      --name FileInfo \
+      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/commons/schema.yml \
+      --no-readme
+
+gong-schematics-cli gen store \
+      --name SysInfo \
+      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/commons/schema.yml \
+      --no-readme
+
+gong-schematics-cli gen store \
+      --name UserRole \
+      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/commons/schema.yml \
+      --no-readme
+
 ## system
-
-
-gong-schematics-cli gen types \
-      --name member \
-      --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/apicore/schema.yml \
-      --path-override store/system \
-      --with-format
-
-gong-schematics-cli gen types \
+gong-schematics-cli gen store \
       --name domain \
-      --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/apicore/schema.yml \
+      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/system/schema.yml \
       --path-override store/system \
-      --with-format
+      --no-readme
 
-gong-schematics-cli gen types \
+gong-schematics-cli gen store \
       --name site \
-      --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/apicore/schema.yml \
+      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/system/schema.yml \
       --path-override store/system \
-      --with-format
+      --no-readme
 
-gong-schematics-cli gen types \
+gong-schematics-cli gen store \
       --name user \
-      --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/apicore/schema.yml \
+      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/system/schema.yml \
       --path-override store/system \
-      --with-format
+      --no-readme
 
-gong-schematics-cli gen types \
+gong-schematics-cli gen store \
       --name session \
-      --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/apicore/schema.yml \
+      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/system/schema.yml \
       --path-override store/system \
-      --with-format
+      --no-readme
 
-gong-schematics-cli gen types \
+gong-schematics-cli gen store \
       --name keyValue \
-      --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/apicore/schema.yml \
+      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/system/schema.yml \
       --path-override store/system \
-      --with-format
+      --no-readme
 
-gong-schematics-cli gen types \
+gong-schematics-cli gen store \
       --name keyValuePackage \
-      --schema /Users/marioa.imperato/projects/opem/opem-store/store/schemas/apicore/schema.yml \
+      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/system/schema.yml \
       --path-override store/system \
-      --with-format
+      --no-readme
 
 
 ## cms
-
-
 gong-schematics-cli gen store \
       --name file \
-      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/apicms/schema.yml \
+      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/cms/schema.yml \
       --path-override store/cms \
       --with-svcs \
       --no-readme
 
-gong-schematics-cli gen store \
-      --name entRefStruct \
-      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/apicms/schema.yml \
-      --path-override store/cms \
-      --no-readme
+
 
