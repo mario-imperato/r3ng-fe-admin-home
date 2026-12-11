@@ -15,8 +15,9 @@ export const FileRefEndpointConfig = {
 
 export interface FileRef {
 caption: string
+info: string
 ct: string
-primary_url: string
+url: string
 role: string
 file_set_id: string
 num_variants: number

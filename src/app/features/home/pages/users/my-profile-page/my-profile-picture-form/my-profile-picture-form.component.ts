@@ -32,7 +32,7 @@ export class MyProfilePictureFormComponent {
   // property `profile_picture` is itself possibly undefined; call it optionally
   // and narrow the resulting `FileReference | undefined`.
   userImg = computed<string>(() => {
-    const url = this.appStore.user.profile_picture?.()?.primary_url;
+    const url = this.appStore.user.profile_picture?.()?.url;
     return url ?? `${app_globals.APP_CONFIG_CONST.assetsBaseUrl}/console/icon-avatar.png`;
   });
   editImg = signal<boolean>(false);
@@ -70,7 +70,7 @@ export class MyProfilePictureFormComponent {
         console.log(
           semLogContext + ' - uploaded##################',
           resp.status,
-          resp.document!.profile_picture!.primary_url,
+          resp.document!.profile_picture!.url,
         );
         if (resp.status == 200) {
           // `userImg` is derived from the store, so updating the store is all

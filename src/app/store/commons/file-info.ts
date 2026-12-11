@@ -18,10 +18,11 @@ export interface FileInfo {
 ct: string
 wd: number
 ht: number
+kb_size: number
 bucket_key: BucketKeyPair
 url: string
 role: string
-file_id: string
+file_set_id: string
 
 // @tpm-schematics:start-region("interface-section")
 // @tpm-schematics:end-region("interface-section")

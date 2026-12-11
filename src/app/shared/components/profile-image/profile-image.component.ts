@@ -36,10 +36,10 @@ export class ProfileImageComponent {
     if (
       this.appStore.user().profile_picture &&
       this.appStore.user().profile_picture &&
-      this.appStore.user().profile_picture?.primary_url
+      this.appStore.user().profile_picture?.url
     ) {
       // console.log(semLogContext + " file: " + this.appStore.user.profilePicture!._id, this.appStore.user.profilePicture?.srcSet[0].url!)
-      this.img = 'url(' + this.appStore.user().profile_picture?.primary_url! + ')';
+      this.img = 'url(' + this.appStore.user().profile_picture?.url! + ')';
     }
 
     console.debug(semLogContext + ' setting bkg to : ' + this.img);
