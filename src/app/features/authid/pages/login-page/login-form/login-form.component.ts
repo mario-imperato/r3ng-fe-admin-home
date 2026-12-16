@@ -39,7 +39,7 @@ import {patchState} from "@ngrx/signals";
     // TODO: Uncomment and add
     FormField, MatFormField, MatLabel, MatInput, MatError, MatIcon, PasswdDirective, MatSuffix,
        // @tpm-schematics:end-region("component-import-section-region")
-
+    
   ],
   templateUrl: './login-form.component.html',
   styleUrls: ['./login-form.component.scss'],

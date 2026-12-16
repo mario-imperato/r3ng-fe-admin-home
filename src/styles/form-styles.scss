@@ -87,4 +87,210 @@
     -webkit-text-fill-color: var(--mat-sys-on-surface);
     caret-color: var(--mat-sys-on-surface);
   }
+
+  /*
+   * Radio groups rendered as selectable "tiles".
+   *
+   * `.field-radio-group` is the schematics-generated wrapper around a
+   * <mat-radio-group> of <mat-radio-button>s. Each option is drawn as a bordered
+   * card and the selected one is highlighted with the primary colour. This lives
+   * in the global stylesheet (not a component `.scss`) on purpose: making the
+   * whole tile clickable means styling Material's rendered radio internals
+   * (`.mat-internal-form-field`, the <label> that wraps the circle + text in
+   * Angular Material v20+), which a view-encapsulated component stylesheet cannot
+   * reach without `::ng-deep`. Here no `::ng-deep` is needed, and every form's
+   * radio group picks up the same look.
+   */
+  .field-radio-group {
+    display: flex;
+    flex-direction: column;
+    row-gap: 10px;
+    // A touch of space above detaches the group from the field above, while the
+    // tighter row-gap below keeps the label visually bound to its own tiles.
+    margin: 4px 0 12px;
+
+    .field-radio-group-label {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--mat-sys-on-surface);
+    }
+
+    // Options laid out as a responsive row of tiles that wrap on narrow screens.
+    mat-radio-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    // Each radio becomes a bordered card.
+    mat-radio-button {
+      border: 1px solid var(--mat-sys-outline-variant);
+      border-radius: var(--mat-sys-corner-medium, 8px);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      cursor: pointer;
+
+      // Make the label fill the card so the WHOLE tile is the click target
+      // (not just the circle + text).
+      .mat-internal-form-field {
+        width: 100%;
+        align-items: center;
+        padding: 8px 14px 8px 2px;
+        box-sizing: border-box;
+      }
+
+      .mat-internal-form-field-label {
+        line-height: 1.3;
+      }
+    }
+
+    mat-radio-button:hover {
+      border-color: var(--mat-sys-outline);
+    }
+
+    // Selected tile: primary border + subtle primary tint.
+    mat-radio-button.mat-mdc-radio-checked {
+      border-color: var(--mat-sys-primary);
+      background: color-mix(in srgb, var(--mat-sys-primary) 7%, var(--mat-sys-surface));
+    }
+  }
+
+  /*
+   * Form action bar (the Clear / Save row the schematics generate as
+   * `<div class="action-bar">` at the end of every form). Promoted here so all
+   * forms share one definition.
+   *
+   * `box-sizing: border-box` is load-bearing: the bar is `width: 100%` with a
+   * 10px left padding, and there is no global border-box reset. Under the default
+   * content-box, that padding is added on top of the width, making the bar 10px
+   * wider than the fields so its top/bottom divider lines overhang them on the
+   * right. border-box folds the padding into the width, aligning both edges.
+   */
+  .action-bar {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    column-gap: 10px;
+    justify-content: flex-end;
+    padding: 20px 0 20px 10px;
+
+    border-top: 1px solid #e0e0e0;
+    border-bottom: 1px solid #e0e0e0;
+    margin: 10px 0 10px 0;
+  }
+
+  /*
+   * Rich-text editor (ngx-editor) embedded in a form.
+   *
+   * Promoted here so every form embedding an <ngx-editor> shares one look, and
+   * because ngx-editor renders its own DOM (`.NgxEditor*`) that a view-
+   * encapsulated component stylesheet can only reach with `::ng-deep`. Global
+   * rules reach it directly — no `::ng-deep` needed.
+   *
+   * Expected markup (see card-detail-text-content-form for a reference):
+   *   <div class="editor-field" [style.--editor-content-height]="height + 'px'">
+   *     <div class="editor-box">
+   *       <ngx-editor-menu/> <ngx-editor .../>
+   *       <div class="editor-resize-handle" (pointerdown)="..."></div>
+   *     </div>
+   *     <div class="editor-field-footer"> <error/> <count/> </div>
+   *   </div>
+   */
+  .editor-field {
+    // ngx-editor theme variables (custom properties inherit into its DOM).
+    --ngx-editor-background-color: #fff;
+    --ngx-editor-border-color: var(--mat-sys-outline, rgba(0, 0, 0, 0.38));
+    --ngx-editor-wrapper-border-color: var(--mat-sys-outline, rgba(0, 0, 0, 0.38));
+  }
+
+  // Single bordered box around the toolbar + editor. No `overflow: hidden`: it
+  // would clip the resize handle.
+  .editor-box {
+    border: 1px solid var(--mat-sys-outline, rgba(0, 0, 0, 0.38));
+    border-radius: 4px;
+    background: #fff;
+
+    .NgxEditor {
+      // The .editor-box provides the border.
+      border: none;
+      border-radius: 0;
+      // Height is driven by the drag handle via --editor-content-height. We size
+      // this container, NOT the editable node, so ProseMirror's mutation observer
+      // never reverts it.
+      height: var(--editor-content-height, 200px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .NgxEditor__MenuBar {
+      border-top-left-radius: 4px;
+      border-top-right-radius: 4px;
+      border-bottom: 1px solid var(--mat-sys-outline-variant, rgba(0, 0, 0, 0.12));
+    }
+
+    .NgxEditor__Content {
+      // Fill the resizable container and scroll when the text overflows it.
+      flex: 1 1 auto;
+      overflow: auto;
+
+      // Images: block-level and responsive.
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+    }
+  }
+
+  // Custom drag handle under the editor (native CSS `resize` can't work on a
+  // ProseMirror contenteditable — PM reverts the inline size it would write).
+  .editor-resize-handle {
+    height: 12px;
+    cursor: ns-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--mat-sys-surface-container-low, #fafafa);
+    border-top: 1px solid var(--mat-sys-outline-variant, rgba(0, 0, 0, 0.12));
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+
+    &::after {
+      content: "";
+      width: 24px;
+      border-top: 2px dotted var(--mat-sys-outline, rgba(0, 0, 0, 0.35));
+    }
+  }
+
+  // Footer under the editor: validation error on the left, char count on the right.
+  .editor-field-footer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    padding-right: 6px;
+  }
+
+  .editor-field-error {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--mat-sys-error, #d32f2f);
+    font-size: 12px;
+  }
+
+  .editor-field-count {
+    // Pushes the count to the right edge whether or not the error is present.
+    margin-left: auto;
+    color: var(--mat-sys-on-surface-variant, rgba(0, 0, 0, 0.6));
+    font-size: 12px;
+    white-space: nowrap;
+
+    &.over-limit {
+      color: var(--mat-sys-error, #d32f2f);
+      font-weight: 600;
+    }
+  }
 }

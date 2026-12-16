@@ -4,6 +4,8 @@ import {Href} from "../commons/href"
 import {Content} from "./content"
 import {FileRef} from "../commons/file-ref"
 import {SysInfo} from "../commons/sys-info"
+import { FormResponse } from '../../shared/helpers/form.helpers';
+import { User } from '../system/user';
 
 // @tpm-schematics:start-region("top-file-section")
 // @tpm-schematics:end-region("top-file-section")
@@ -11,9 +13,18 @@ import {SysInfo} from "../commons/sys-info"
 // @tpm-schematics:start-region("endpoint-config-section")
 
 export const CardEndpointConfig = {
+  newCard: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards`,
   query: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards`,
-  getCardsCarousel: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards?profile=carousel`,
+  getCarouselCards: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards?profile=carousel&mode=a`,
+  getCard: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}`,
+  putCardInfoGenerali: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}/info-generali`,
+  putCardTextContent: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}/text-content`,
+  putCardPicture: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}/picture/{5}`,
 };
+
+export interface CardFormResponse extends FormResponse {
+  document: Partial<Card>;
+}
 
 // @tpm-schematics:end-region("endpoint-config-section")
 

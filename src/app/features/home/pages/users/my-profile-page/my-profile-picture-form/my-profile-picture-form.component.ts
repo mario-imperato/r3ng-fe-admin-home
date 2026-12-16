@@ -37,6 +37,10 @@ export class MyProfilePictureFormComponent {
   });
   editImg = signal<boolean>(false);
   imageInfo = signal<image_helpers.ImageInfo>(new image_helpers.ImageInfo());
+
+  // Square avatar, 300x300 — the 'avatar' image category (see img.helpers.IMAGE_CATEGORIES).
+  protected readonly avatarSpec: image_helpers.ImageSpec = image_helpers.IMAGE_CATEGORIES.avatar;
+
   private destroyRef = inject(DestroyRef);
   public componentAppStatus = signal<{
     status: 'success' | 'error' | 'none' | 'warn';
