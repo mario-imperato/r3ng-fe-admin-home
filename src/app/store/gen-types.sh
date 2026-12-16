@@ -100,11 +100,6 @@ gong-schematics-cli gen store \
       --path-override store/cms \
       --no-readme
 
-gong-schematics-cli gen store \
-      --name validity \
-      --schema /Users/marioa.imperato/projects/regattacubed/r3ng/r3ng-store/store/_schemas/cms/schema.yml \
-      --path-override store/cms \
-      --no-readme
 
 ## FileSet
 gong-schematics-cli gen store \

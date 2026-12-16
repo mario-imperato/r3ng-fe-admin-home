@@ -17,6 +17,8 @@ export interface SysInfo {
 status: string
 created_at: string
 modified_at: string
+valid_from?: string
+valid_to?: string
 
 // @tpm-schematics:start-region("interface-section")
 // @tpm-schematics:end-region("interface-section")

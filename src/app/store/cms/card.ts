@@ -1,6 +1,5 @@
 import * as app_globals from '../../app.globals'
 import * as string_helpers from "../../shared/helpers/string.helpers"
-import {Validity} from "./validity"
 import {Href} from "../commons/href"
 import {Content} from "./content"
 import {FileRef} from "../commons/file-ref"
@@ -12,8 +11,8 @@ import {SysInfo} from "../commons/sys-info"
 // @tpm-schematics:start-region("endpoint-config-section")
 
 export const CardEndpointConfig = {
-// Put in here your configs.....
- query: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/core/{0}/{1}/{2}/{3}/files/{4}/rows`,
+  query: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards`,
+  getCardsCarousel: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards?profile=carousel`,
 };
 
 // @tpm-schematics:end-region("endpoint-config-section")
@@ -22,12 +21,13 @@ export interface Card {
 _id: string
 _bid: string
 _et: string
+domain: string
+site: string
 sys_title: string
 tag: string
 profile: string
 ref_date: string
 groups: string[]
-validity: Validity
 link: Href
 content: Content[]
 attachments: FileRef[]
