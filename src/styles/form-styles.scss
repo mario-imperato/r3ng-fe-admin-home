@@ -105,9 +105,26 @@
     display: flex;
     flex-direction: column;
     row-gap: 10px;
-    // A touch of space above detaches the group from the field above, while the
-    // tighter row-gap below keeps the label visually bound to its own tiles.
-    margin: 4px 0 12px;
+    // Height-match a plain outline field under dynamic subscript sizing.
+    // `subscriptSizing: "dynamic"` is set globally (app.config.ts), so a field
+    // reserves NO space below its 56px control box unless a hint/error is
+    // actually shown, and the gap between rows comes entirely from the grid
+    // `row-gap`. The tiles are already pinned to that 56px control-box height, so
+    // the wrapper must add nothing below it: no top margin (the top already
+    // aligns with a field's box top) and — crucially — no bottom margin on
+    // desktop, because a margin stacks on top of the `row-gap` and over-spaces
+    // the row beneath (the "extra space below" the tiles). With margin zeroed, a
+    // radio group sits exactly like a plain field, top AND bottom aligned; a
+    // neighbour that happens to show a hint (e.g. the datepicker) is simply
+    // taller for that row, as any hinted field is beside a non-hinted one.
+    margin: 0;
+
+    // Mobile: the layout drops to a flex column with no `row-gap`, so restore a
+    // bottom margin for rhythm between stacked controls (dynamic fields show no
+    // subscript, so there is otherwise nothing between them).
+    @media screen and (max-width: 992px) {
+      margin-bottom: 12px;
+    }
 
     .field-radio-group-label {
       font-size: 13px;
@@ -123,6 +140,22 @@
       gap: 12px;
     }
 
+    // Opt-in modifier: `class="field-radio-group field-radio-group--single-row"`.
+    // Lays the options as EQUAL-width columns that fill the cell and shrink
+    // together, keeping them on one row — instead of the base rule's fixed
+    // 200px-min columns, which only fit two across a half-width cell, so the
+    // third wraps and the two stretch. Overriding `grid-template-columns` to
+    // `none` and flowing by column creates one `1fr` column per option, so it
+    // adapts to any option count with no hard-coded number and never wraps. Use
+    // it for a small set of short options that should read as a single aligned
+    // row (like a yes/no pair). The compound selector keeps it ahead of the base
+    // rule above regardless of source order.
+    &.field-radio-group--single-row mat-radio-group {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+
     // Each radio becomes a bordered card.
     mat-radio-button {
       border: 1px solid var(--mat-sys-outline-variant);
@@ -134,8 +167,14 @@
       // (not just the circle + text).
       .mat-internal-form-field {
         width: 100%;
+        // Pin the tile to a Material outline form-field's box height (56px) so a
+        // tile and an input in the same row match in height, not just at the top.
+        // 54px here + the tile's 1px top/bottom borders = 56px total. Vertical
+        // centering now comes from the fixed height, so the old 8px top/bottom
+        // padding (which made the tile ~2px too tall) is dropped.
+        min-height: 54px;
         align-items: center;
-        padding: 8px 14px 8px 2px;
+        padding: 0 14px 0 2px;
         box-sizing: border-box;
       }
 
@@ -153,6 +192,68 @@
       border-color: var(--mat-sys-primary);
       background: color-mix(in srgb, var(--mat-sys-primary) 7%, var(--mat-sys-surface));
     }
+
+    // Validation errors. A raw <mat-error> standing outside a mat-form-field
+    // gets the error colour but NOT the subscript wrapper's metrics (the 0 16px
+    // side padding and small caption type Material applies below a field). We
+    // restore them here so a radio group's error reads like an outline field's
+    // error in the same row: same text start (16px in) and same type scale.
+    // `row-gap: 10px` above already supplies the gap under the tiles.
+    mat-error {
+      padding: 0 16px;
+      font: var(--mat-sys-body-small);
+      color: var(--mat-sys-error);
+    }
+  }
+
+  /*
+   * Slide toggle: spacing between the switch and its label.
+   *
+   * Material lays the switch and label out as an inline-flex row
+   * (`.mat-internal-form-field`) and the label carries no padding, so the text
+   * sits flush against the switch and reads as cramped. A gap on that row gives
+   * it breathing room. Global (not a component style) because the row is inside
+   * the toggle's Material-rendered DOM; scoped to `mat-slide-toggle` so it does
+   * not affect the radio/checkbox internals that reuse the same class.
+   */
+  mat-slide-toggle .mat-internal-form-field {
+    gap: 8px;
+  }
+
+  /*
+   * A group of related slide toggles laid out as a single row (e.g. a pair of
+   * status switches). `min-height: 56px` + vertical centering match a Material
+   * field's control-box height, so the group sits level with a form field that
+   * shares its row in a grid (grids here top-align cells). Wraps to a second line
+   * on narrow widths. Add a column-span class (e.g. `col1-span1`) alongside it for
+   * grid placement.
+   */
+  .toggle-group {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 24px;
+    row-gap: 8px;
+    min-height: 56px;
+  }
+
+  /*
+   * Section separator between field groups.
+   *
+   * A full-width rule used to visually partition a form into groups (e.g. a
+   * "Link" group of related fields). Markup is a native `<hr>`, so it carries an
+   * implicit role="separator" with no extra ARIA. Reset the UA border/margins
+   * and draw a single theme-aware line; a little extra vertical margin beyond a
+   * grid's row-gap signals the break without shouting. In a two-column grid, give
+   * the element a full-width span class (e.g. `col1-span2`) so it crosses both
+   * columns.
+   */
+  hr.form-group-divider {
+    border: none;
+    border-top: 1px solid var(--mat-sys-outline-variant);
+    margin: 8px 0;
+    width: 100%;
   }
 
   /*
