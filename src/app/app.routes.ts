@@ -7,26 +7,16 @@ import { MyProfilePageComponent } from './features/home/pages/users/my-profile-p
 
 export const routes: Routes = [
   {
-    path: '',
-    pathMatch: 'full',
-    redirectTo: 'admin/landing-page',
+    path: 'login',
+    component: LoginPageComponent,
   },
-  /*{
-      path: 'home',
-      component: HomePageComponent,
-      canActivate: [() => canActivate({ public: false, redirectUrl: '/login' })],
-    },*/
   {
-    path: 'admin',
+    path: '',
     loadChildren: () => import('./features/home/home-page.routes').then((m) => m.HOME_PAGE_ROUTES),
     canActivate: [
       () =>
         canActivate({ public: false, roles: ['admin', 'manager', 'user'], redirectUrl: '/login' }),
     ],
-  },
-  {
-    path: 'login',
-    component: LoginPageComponent,
   },
   {
     path: '**',

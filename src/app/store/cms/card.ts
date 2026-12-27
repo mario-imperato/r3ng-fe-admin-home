@@ -4,10 +4,9 @@ import {Href} from "../commons/href"
 import {Content} from "./content"
 import {FileRef} from "../commons/file-ref"
 import {SysInfo} from "../commons/sys-info"
-import { FormResponse } from '../../shared/helpers/form.helpers';
-import { User } from '../system/user';
 
 // @tpm-schematics:start-region("top-file-section")
+import { FormResponse } from '../../shared/helpers/form.helpers';
 // @tpm-schematics:end-region("top-file-section")
 
 // @tpm-schematics:start-region("endpoint-config-section")
@@ -16,16 +15,57 @@ export const CardEndpointConfig = {
   newCard: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards`,
   query: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards`,
   getCarouselCards: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards?profile=carousel&mode=a`,
+  getCardsByGroup: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards?group={4}&mode=a`,
+  getCardsByProfile: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards?profile={4}&mode=a`,
   getCard: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}`,
   putCardInfoGenerali: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}/info-generali`,
   putCardTextContent: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}/text-content`,
   putCardPicture: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}/picture/{5}`,
   postCardPicture: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}/picture`,
-  postGalleryPicture: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}/gallery-picture`,
+  postGalleryPicture: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}/gallery-pictures`,
+  deleteGalleryPicture: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}/gallery-pictures/{5}`,
+  deleteAllGalleryPictures: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}/gallery-pictures`,
+  // see_also (Href[]) endpoints. The ?op query param declares the payload shape so the backend
+  // never has to infer it:
+  //  - postSeeAlso (op=new): body is a single Href object; appended as a new link.
+  //  - putSeeAlso: body is a single Href object; updates the link at the 0-based ordinal ({5}).
+  //  - replaceSeeAlso (op=replace): body is the full Href[] array (used for delete and reorder).
+  // Every one of these returns the full, updated see_also array (see HrefsFormResponse).
+  postSeeAlso: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}/see-also?op=new`,
+  putSeeAlso: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}/see-also/{5}`,
+  replaceSeeAlso: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}/see-also?op=replace`,
+  postAttachment: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}/attachments`,
+  deleteAttachment: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}/attachments/{5}`,
+  deleteAllAttachments: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}/attachments`,
+  putAttachment: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}/attachments/{5}`,
+  // yt_videos (string[] of YouTube video ids). A single whole-array replace route used for every
+  // mutation (add / delete / reorder): the body is the full ordered id list and the backend echoes
+  // the stored result (see YtVideosFormResponse). Same simple contract as replaceSeeAlso.
+  putYtVideos: `${app_globals.APP_CONFIG_CONST.apiBaseUrl}/cms/{0}/{1}/{2}/{3}/cards/{4}/yt-videos`,
 };
 
 export interface CardFormResponse extends FormResponse {
   document: Partial<Card>;
+}
+
+// Response for every see_also mutation (add / update / replace / delete / reorder): the
+// backend echoes the full, authoritative see_also array so the client re-renders from it
+// instead of guessing the resulting order.
+export interface HrefsFormResponse extends FormResponse {
+  see_also: Href[];
+}
+
+// Response for an attachment edit (PUT .../attachments/{file_set_id}): the backend echoes the
+// full, authoritative attachments array so the client re-renders the table from it instead of
+// guessing the result — exactly like the see_also mutations above.
+export interface AttachmentsFormResponse extends FormResponse {
+  attachments: FileRef[];
+}
+
+// Response for a yt_videos mutation (add / delete / reorder): the backend echoes the full,
+// authoritative ordered id list so the client re-renders from it instead of guessing the result.
+export interface YtVideosFormResponse extends FormResponse {
+  yt_videos: string[];
 }
 
 // @tpm-schematics:end-region("endpoint-config-section")
@@ -40,6 +80,7 @@ sys_title: string
 tag: string
 profile: string
 ref_date: string
+with_link_card: boolean
 groups: string[]
 link: Href
 content: Content[]
